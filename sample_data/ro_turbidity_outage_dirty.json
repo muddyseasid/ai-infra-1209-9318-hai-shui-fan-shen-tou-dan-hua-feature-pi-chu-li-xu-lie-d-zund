@@ -1,0 +1,125 @@
+{
+  "scenario": "degraded_outage_and_future_tmp_leak",
+  "decision_ts": "2026-12-07T06:00:00Z",
+  "racks": [
+    {
+      "rack_id": "RO-TRAIN-A1",
+      "schema_rev": "v3_fouling_comp",
+      "tidal_phase": "spring_ebb",
+      "season": "monsoon",
+      "events": [
+        {
+          "event_id": "dirty-a1-valid-1",
+          "event_ts": "2026-12-07T05:48:00Z",
+          "tmp_val": 1185.0,
+          "recovery_val": 45.2,
+          "ec_val": 100000.02,
+          "sdi15": 2.6,
+          "temp_c": 24.0,
+          "permeate_flux_lmh": 14.2,
+          "intake_ntu": null,
+          "intake_status": "OUTAGE",
+          "intake_ts": "2026-12-07T05:10:00Z",
+          "uf_permeate_ntu": null,
+          "uf_status": "FAULT"
+        },
+        {
+          "event_id": "dirty-a1-valid-2",
+          "event_ts": "2026-12-07T05:54:00Z",
+          "tmp_val": 1190.0,
+          "recovery_val": 45.2,
+          "ec_val": 100000.05,
+          "sdi15": 2.6,
+          "temp_c": 24.0,
+          "permeate_flux_lmh": 14.2,
+          "intake_ntu": null,
+          "intake_status": "OUTAGE",
+          "intake_ts": "2026-12-07T05:10:00Z",
+          "uf_permeate_ntu": null,
+          "uf_status": "FAULT"
+        },
+        {
+          "event_id": "dirty-a1-boundary-eq",
+          "event_ts": "2026-12-07T06:00:00Z",
+          "tmp_val": 1620.0,
+          "recovery_val": 41.0,
+          "ec_val": 100000.09,
+          "sdi15": 4.9,
+          "temp_c": 24.8,
+          "permeate_flux_lmh": 11.4,
+          "intake_ntu": 44.0,
+          "intake_status": "ONLINE",
+          "intake_ts": "2026-12-07T06:00:00Z",
+          "uf_permeate_ntu": 3.4,
+          "uf_status": "ONLINE"
+        },
+        {
+          "event_id": "dirty-a1-future-leak",
+          "event_ts": "2026-12-07T06:15:00Z",
+          "tmp_val": 1840.0,
+          "recovery_val": 38.5,
+          "ec_val": 100000.14,
+          "sdi15": 5.6,
+          "temp_c": 25.1,
+          "permeate_flux_lmh": 10.2,
+          "intake_ntu": 68.0,
+          "intake_status": "ONLINE",
+          "intake_ts": "2026-12-07T06:14:50Z",
+          "uf_permeate_ntu": 4.9,
+          "uf_status": "ONLINE"
+        }
+      ]
+    },
+    {
+      "rack_id": "RO-TRAIN-B2",
+      "schema_rev": "v2_kpi_kpa",
+      "tidal_phase": "neap_flood",
+      "season": "bloom",
+      "events": [
+        {
+          "event_id": "dirty-b2-stale-intake",
+          "event_ts": "2026-12-07T05:56:00Z",
+          "tmp_val": 1320.0,
+          "recovery_val": 44.0,
+          "ec_val": 52110.0,
+          "sdi15": 3.85,
+          "temp_c": 23.6,
+          "permeate_flux_lmh": 13.5,
+          "intake_ntu": 14.5,
+          "intake_status": "ONLINE",
+          "intake_ts": "2026-12-07T05:40:00Z",
+          "uf_permeate_ntu": 0.91,
+          "uf_status": "ONLINE"
+        }
+      ]
+    },
+    {
+      "rack_id": "RO-TRAIN-C3",
+      "schema_rev": "v1_legacy_bar",
+      "tidal_phase": "spring_flood",
+      "season": "monsoon",
+      "events": [
+        {
+          "event_id": "dirty-c3-ood-spike",
+          "event_ts": "2026-12-07T05:52:00Z",
+          "tmp_val": 19.8,
+          "recovery_val": 0.36,
+          "ec_val": 78.9,
+          "sdi15": 6.4,
+          "temp_c": 28.9,
+          "permeate_flux_lmh": 9.8,
+          "intake_ntu": 192.0,
+          "intake_status": "ONLINE",
+          "intake_ts": "2026-12-07T05:51:50Z",
+          "uf_permeate_ntu": 14.2,
+          "uf_status": "ONLINE"
+        }
+      ]
+    }
+  ],
+  "cyclic_dag_candidate": {
+    "tmp_kpa_norm": ["dosing_priority_signal"],
+    "fouling_resistance_index": ["tmp_kpa_norm"],
+    "dosing_priority_signal": ["fouling_resistance_index"]
+  }
+}

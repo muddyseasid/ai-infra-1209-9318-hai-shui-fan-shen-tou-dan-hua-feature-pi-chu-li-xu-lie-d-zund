@@ -1,0 +1,21 @@
+{
+  "benchmark_id": "swro_fouling_eval_2026q4",
+  "baseline_scores": [0.11, 0.15, 0.24, 0.29, 0.33, 0.44, 0.48, 0.55, 0.66, 0.72, 0.84, 0.89],
+  "current_scores": [0.12, 0.17, 0.23, 0.31, 0.36, 0.42, 0.51, 0.57, 0.64, 0.74, 0.82, 0.91],
+  "slices": {
+    "spring_flood_monsoon": [
+      {"rack_id": "RO-TRAIN-A1", "prob": 0.88, "label": 1},
+      {"rack_id": "RO-TRAIN-A1", "prob": 0.74, "label": 1},
+      {"rack_id": "RO-TRAIN-A2", "prob": 0.62, "label": 1},
+      {"rack_id": "RO-TRAIN-A2", "prob": 0.41, "label": 0},
+      {"rack_id": "RO-TRAIN-A3", "prob": 0.19, "label": 0},
+      {"rack_id": "RO-TRAIN-A3", "prob": 0.12, "label": 0}
+    ],
+    "neap_ebb_dry_all_negative": [
+      {"rack_id": "RO-TRAIN-B1", "prob": 0.22, "label": 0},
+      {"rack_id": "RO-TRAIN-B2", "prob": 0.14, "label": 0},
+      {"rack_id": "RO-TRAIN-B3", "prob": 0.09, "label": 0}
+    ],
+    "maintenance_bypass_empty": []
+  }
+}

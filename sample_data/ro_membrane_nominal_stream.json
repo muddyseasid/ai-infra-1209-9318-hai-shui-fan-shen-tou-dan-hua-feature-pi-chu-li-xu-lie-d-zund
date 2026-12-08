@@ -1,0 +1,150 @@
+{
+  "scenario": "nominal_swro_dosing_stream",
+  "decision_ts": "2026-12-07T06:00:00Z",
+  "racks": [
+    {
+      "rack_id": "RO-TRAIN-A1",
+      "schema_rev": "v3_fouling_comp",
+      "tidal_phase": "spring_flood",
+      "season": "monsoon",
+      "events": [
+        {
+          "event_id": "ev-a1-01",
+          "event_ts": "2026-12-07T05:15:00Z",
+          "tmp_val": 1140.0,
+          "recovery_val": 44.8,
+          "ec_val": 51820.0,
+          "sdi15": 2.9,
+          "temp_c": 24.1,
+          "permeate_flux_lmh": 14.6,
+          "intake_ntu": 16.2,
+          "intake_status": "ONLINE",
+          "intake_ts": "2026-12-07T05:14:30Z",
+          "uf_permeate_ntu": 1.28,
+          "uf_status": "ONLINE"
+        },
+        {
+          "event_id": "ev-a1-02",
+          "event_ts": "2026-12-07T05:30:00Z",
+          "tmp_val": 1152.0,
+          "recovery_val": 45.1,
+          "ec_val": 51860.0,
+          "sdi15": 3.05,
+          "temp_c": 24.2,
+          "permeate_flux_lmh": 14.5,
+          "intake_ntu": 17.1,
+          "intake_status": "ONLINE",
+          "intake_ts": "2026-12-07T05:29:40Z",
+          "uf_permeate_ntu": 1.35,
+          "uf_status": "ONLINE"
+        },
+        {
+          "event_id": "ev-a1-03",
+          "event_ts": "2026-12-07T05:45:00Z",
+          "tmp_val": 1168.0,
+          "recovery_val": 45.0,
+          "ec_val": 51910.0,
+          "sdi15": 3.12,
+          "temp_c": 24.3,
+          "permeate_flux_lmh": 14.4,
+          "intake_ntu": 17.8,
+          "intake_status": "ONLINE",
+          "intake_ts": "2026-12-07T05:44:50Z",
+          "uf_permeate_ntu": 1.41,
+          "uf_status": "ONLINE"
+        },
+        {
+          "event_id": "ev-a1-04",
+          "event_ts": "2026-12-07T05:55:00Z",
+          "tmp_val": 1176.0,
+          "recovery_val": 45.2,
+          "ec_val": 51945.0,
+          "sdi15": 3.18,
+          "temp_c": 24.3,
+          "permeate_flux_lmh": 14.3,
+          "intake_ntu": 18.0,
+          "intake_status": "ONLINE",
+          "intake_ts": "2026-12-07T05:54:50Z",
+          "uf_permeate_ntu": 1.42,
+          "uf_status": "ONLINE"
+        }
+      ]
+    },
+    {
+      "rack_id": "RO-TRAIN-B2",
+      "schema_rev": "v2_kpi_kpa",
+      "tidal_phase": "neap_ebb",
+      "season": "dry",
+      "events": [
+        {
+          "event_id": "ev-b2-01",
+          "event_ts": "2026-12-07T05:30:00+00:00",
+          "tmp_val": 1015.0,
+          "recovery_val": 46.2,
+          "ec_val": 49120.0,
+          "sdi15": 2.35,
+          "temp_c": 22.8,
+          "permeate_flux_lmh": 15.1,
+          "intake_ntu": null,
+          "intake_status": "OUTAGE",
+          "intake_ts": "2026-12-07T04:50:00Z",
+          "uf_permeate_ntu": 0.42,
+          "uf_status": "ONLINE"
+        },
+        {
+          "event_id": "ev-b2-02",
+          "event_ts": "2026-12-07T05:50:00+00:00",
+          "tmp_val": 1024.0,
+          "recovery_val": 46.0,
+          "ec_val": 49180.0,
+          "sdi15": 2.41,
+          "temp_c": 22.9,
+          "permeate_flux_lmh": 15.0,
+          "intake_ntu": 4.9,
+          "intake_status": "ONLINE",
+          "intake_ts": "2026-12-07T05:49:20Z",
+          "uf_permeate_ntu": 0.39,
+          "uf_status": "ONLINE"
+        }
+      ]
+    },
+    {
+      "rack_id": "RO-TRAIN-C3",
+      "schema_rev": "v1_legacy_bar",
+      "tidal_phase": "spring_ebb",
+      "season": "bloom",
+      "events": [
+        {
+          "event_id": "ev-c3-01",
+          "event_ts": "2026-12-07T13:35:00+08:00",
+          "tmp_val": 12.15,
+          "recovery_val": 0.435,
+          "ec_val": 53.4,
+          "sdi15": 3.42,
+          "temp_c": 25.4,
+          "permeate_flux_lmh": 13.8,
+          "intake_ntu": 16.4,
+          "intake_status": "ONLINE",
+          "intake_ts": "2026-12-07T13:34:30+08:00",
+          "uf_permeate_ntu": 1.32,
+          "uf_status": "ONLINE"
+        },
+        {
+          "event_id": "ev-c3-02",
+          "event_ts": "2026-12-07T13:52:00+08:00",
+          "tmp_val": 12.28,
+          "recovery_val": 0.438,
+          "ec_val": 53.55,
+          "sdi15": 3.48,
+          "temp_c": 25.5,
+          "permeate_flux_lmh": 13.7,
+          "intake_ntu": 16.9,
+          "intake_status": "ONLINE",
+          "intake_ts": "2026-12-07T13:51:40+08:00",
+          "uf_permeate_ntu": 1.36,
+          "uf_status": "ONLINE"
+        }
+      ]
+    }
+  ]
+}

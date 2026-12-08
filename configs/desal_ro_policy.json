@@ -1,0 +1,82 @@
+{
+  "plant_id": "SWRO-EAST-04",
+  "default_contract_id": "ro_antiscalant_dosing_v3",
+  "initial_contract_version": 3,
+  "max_staleness_sec": 900,
+  "welford_eps": 1e-8,
+  "turbidity_policy": {
+    "max_ntu_age_sec": 120,
+    "intake_min_ntu": 0.0,
+    "intake_max_ntu": 200.0,
+    "uf_proxy_gain": 12.5,
+    "uf_proxy_bias": 0.18,
+    "uf_max_ntu": 15.0,
+    "calibration_temperature": 1.35,
+    "ood_energy_threshold": -1.15,
+    "ood_clamp_dose_mg_l": 4.2,
+    "tidal_season_baselines": {
+      "spring_flood:monsoon": 18.4,
+      "spring_ebb:monsoon": 22.7,
+      "neap_flood:monsoon": 11.9,
+      "neap_ebb:monsoon": 14.3,
+      "spring_flood:dry": 6.8,
+      "spring_ebb:dry": 8.4,
+      "neap_flood:dry": 4.1,
+      "neap_ebb:dry": 5.0,
+      "spring_flood:bloom": 14.6,
+      "spring_ebb:bloom": 17.2,
+      "neap_flood:bloom": 9.3,
+      "neap_ebb:bloom": 10.8
+    }
+  },
+  "schema_versions": {
+    "v1_legacy_bar": {
+      "tmp_unit": "bar",
+      "recovery_unit": "ratio",
+      "conductivity_unit": "mS_cm",
+      "temp_offset_c": 0.0
+    },
+    "v2_kpi_kpa": {
+      "tmp_unit": "kPa",
+      "recovery_unit": "pct",
+      "conductivity_unit": "uS_cm",
+      "temp_offset_c": 0.0
+    },
+    "v3_fouling_comp": {
+      "tmp_unit": "kPa",
+      "recovery_unit": "pct",
+      "conductivity_unit": "uS_cm",
+      "temp_offset_c": 0.0,
+      "compaction_factor": 1.035
+    }
+  },
+  "derived_feature_dag": {
+    "tmp_kpa_norm": [],
+    "recovery_pct_norm": [],
+    "ec_us_cm_norm": [],
+    "turbidity_effective_ntu": [],
+    "osmotic_margin_kpa": ["ec_us_cm_norm", "recovery_pct_norm"],
+    "specific_flux_lmh_bar": ["tmp_kpa_norm", "osmotic_margin_kpa"],
+    "fouling_resistance_index": ["tmp_kpa_norm", "turbidity_effective_ntu", "specific_flux_lmh_bar"],
+    "dosing_priority_signal": ["fouling_resistance_index", "osmotic_margin_kpa"]
+  },
+  "dosing_model": {
+    "ema_alpha": 0.35,
+    "base_dose_mg_l": 1.85,
+    "min_dose_mg_l": 0.8,
+    "max_dose_mg_l": 6.5,
+    "weights": {
+      "tmp_z": 0.42,
+      "sdi_z": 0.31,
+      "ec_z": 0.18,
+      "turb_norm": 0.54,
+      "fouling_idx": 0.48,
+      "ema_fouling": 0.27
+    }
+  },
+  "probe_thresholds": {
+    "max_psi": 0.25,
+    "max_ece": 0.12,
+    "decision_threshold": 0.5
+  }
+}

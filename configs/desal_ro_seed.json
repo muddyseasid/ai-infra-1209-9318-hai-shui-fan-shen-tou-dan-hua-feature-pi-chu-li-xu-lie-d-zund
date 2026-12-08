@@ -1,0 +1,39 @@
+{
+  "contract_id": "ro_antiscalant_dosing_v3",
+  "initial_version": 3,
+  "schema_rev": "v3_fouling_comp",
+  "effective_from_utc": "2026-12-01T00:00:00Z",
+  "operator_role": "swro_process_engineer",
+  "parameters": {
+    "tmp_bin_edges_kpa": [850.0, 1050.0, 1250.0, 1450.0, 1700.0],
+    "recovery_target_pct": 45.0,
+    "sdi_alarm_limit": 3.5,
+    "uf_proxy_gain": 12.5,
+    "uf_proxy_bias": 0.18,
+    "compaction_factor": 1.035,
+    "ood_energy_threshold": -1.15
+  },
+  "racks": [
+    {
+      "rack_id": "RO-TRAIN-A1",
+      "stage": "first_pass_swro",
+      "tidal_phase": "spring_flood",
+      "season": "monsoon",
+      "schema_rev": "v3_fouling_comp"
+    },
+    {
+      "rack_id": "RO-TRAIN-B2",
+      "stage": "first_pass_swro",
+      "tidal_phase": "neap_ebb",
+      "season": "dry",
+      "schema_rev": "v2_kpi_kpa"
+    },
+    {
+      "rack_id": "RO-TRAIN-C3",
+      "stage": "legacy_retrofit_swro",
+      "tidal_phase": "spring_ebb",
+      "season": "bloom",
+      "schema_rev": "v1_legacy_bar"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+services:
+  desal-ro-feats:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "23318:8000"
+    environment:
+      DESAL_VAULT_DB: /tmp/desal_ro_vault.sqlite
+      DESAL_POLICY_PATH: /app/configs/desal_ro_policy.json
+      DESAL_SEED_PATH: /app/configs/desal_ro_seed.json
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python3",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2).read()",
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
